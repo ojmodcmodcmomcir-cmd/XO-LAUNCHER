@@ -1,0 +1,27 @@
+[package]
+name = "xo-launcher"
+version = "1.1.2"
+description = "XO Launcher - Your games in one place"
+authors = ["XO Launcher"]
+edition = "2021"
+
+[lib]
+name = "xo_launcher_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sysinfo = "0.33"
+uuid = { version = "1", features = ["v4", "serde"] }
+rfd = "0.15"
+reqwest = { version = "0.12", features = ["blocking", "json", "rustls-tls"], default-features = false }
+base64 = "0.22"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
+
